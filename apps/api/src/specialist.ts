@@ -14,7 +14,7 @@ export interface SpecialistLimits {
 
 export const DEFAULT_LIMITS: SpecialistLimits = {
 	maxSteps: 6,
-	timeoutMs: 30_000,
+	timeoutMs: 30_000, // 30 sec
 };
 
 export interface SpecialistRun {
