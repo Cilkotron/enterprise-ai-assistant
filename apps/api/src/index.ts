@@ -55,7 +55,7 @@ app.post('/api/chat', async (c) => {
 
 	try {
 		const env = parseEnv(c.env);
-		const mcp = parseMcpConfig(c.env);
+		const mcp = parseMcpConfig(c.env, c.env.MCP);
 		const session = (await sessions.get(key)) ?? createSessionState();
 
 		const result = await runOrchestrator({

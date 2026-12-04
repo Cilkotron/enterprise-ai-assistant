@@ -9,16 +9,30 @@ const mcpConfigSchema = z.object({
 	MCP_URL: z.string().url(),
 	MCP_AUTH_TOKEN: z.string().min(1),
 });
-export type McpConfig = z.infer<typeof mcpConfigSchema>;
+export type McpConfig = z.infer<typeof mcpConfigSchema> & {
+	fetch?: typeof fetch;
+};
 
 // Names the missing variables only; never prints values.
-export function parseMcpConfig(raw: unknown): McpConfig {
+export function parseMcpConfig(raw: unknown, binding?: Fetcher): McpConfig {
 	const result = mcpConfigSchema.safeParse(raw);
 	if (!result.success) {
 		const names = result.error.issues.map((i) => i.path.join('.')).join(', ');
 		throw new Error(`Invalid MCP configuration: ${names}`);
 	}
-	return result.data;
+	if (!binding) return result.data;
+	// Route transport requests through the service binding, not public HTTPS.
+	// Binding requests carry no Host header; MCP servers validate it, so restore it.
+	return {
+		...result.data,
+		fetch: async (input, init) => {
+			const request = new Request(input, init);
+			const headers = new Headers(request.headers);
+			if (!headers.has('host'))
+				headers.set('host', new URL(request.url).host);
+			return binding.fetch(new Request(request, { headers }));
+		},
+	};
 }
 
 // MCP tool name -> our capability. Tools missing here are never exposed (default deny).

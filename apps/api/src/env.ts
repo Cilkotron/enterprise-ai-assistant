@@ -5,7 +5,9 @@ const envSchema = z.object({
   LLM_MODEL: z.string().default("claude-haiku-5-5"),
 });
 
-export type Env = z.infer<typeof envSchema>;
+export type Env = z.infer<typeof envSchema> & {
+	MCP?: Fetcher;
+};
 
 export function parseEnv(raw: unknown): Env {
   try {

@@ -1,5 +1,6 @@
 {
   "name": "api",
   "main": "src/index.ts",
-  "compatibility_date": "2025-01-01"
+  "compatibility_date": "2025-01-01",
+  "services": [{ "binding": "MCP", "service": "brightwave-mcp" }]
 }

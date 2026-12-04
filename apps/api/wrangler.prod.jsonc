@@ -7,5 +7,5 @@
 		"not_found_handling": "single-page-application"
 	},
 	"vars": {},
-    "compatibility_flags": ["global_fetch_strictly_public"]
+	"services": [{ "binding": "MCP", "service": "brightwave-mcp" }]
 }

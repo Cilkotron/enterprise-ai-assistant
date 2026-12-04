@@ -40,6 +40,7 @@ export async function runHrSpecialist(args: {
 				url: args.mcp.MCP_URL,
 				headers: { Authorization: `Bearer ${args.mcp.MCP_AUTH_TOKEN}` },
 				redirect: 'follow',
+				...(args.mcp.fetch ? { fetch: args.mcp.fetch } : {}),
 			},
 		});
 		// Discovery: the agent learns its tools from the server, then permissions filter them.
